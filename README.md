@@ -1,270 +1,553 @@
 
 # AI-Based Autonomous Cargo Quadcopter
 
-![TEKNOFEST](https://img.shields.io/badge/TEKNOFEST-2026-purple)
-![SolidWorks](https://img.shields.io/badge/SolidWorks-CAD-red)
-![Python](https://img.shields.io/badge/Python-Programming-blue)
+### TEKNOFEST 2026 | UAV Engineering | Mechanical Design | Computer Vision | Flight Testing
+
+![TEKNOFEST](https://img.shields.io/badge/TEKNOFEST-2026-7B2CBF)
+![SOLIDWORKS](https://img.shields.io/badge/SOLIDWORKS-CAD-red)
+![CFD](https://img.shields.io/badge/CFD-Flow%20Simulation-blue)
+![Python](https://img.shields.io/badge/Python-Programming-3776AB)
 ![OpenCV](https://img.shields.io/badge/OpenCV-Computer%20Vision-green)
 ![Pixhawk](https://img.shields.io/badge/Pixhawk-Flight%20Control-orange)
 ![Status](https://img.shields.io/badge/Status-Physical%20Prototype-success)
 
-## Project Overview
+---
 
-The AI-Based Autonomous Cargo Quadcopter is a UAV system developed for TEKNOFEST 2026, combining mechanical engineering, computer vision, embedded systems, and autonomous flight control.
+## 1. Project Overview
 
-The platform was designed to recognize geometric ground targets and perform mission-specific payload delivery based on target classification.
+The **AI-Based Autonomous Cargo Quadcopter** is a multidisciplinary unmanned aerial vehicle (UAV) engineering project developed for **TEKNOFEST 2026**.
 
-Unlike a purely conceptual design, this project progressed through physical manufacturing, system integration, flight testing, and practical competition participation.
+The project combines mechanical design, CAD modeling, aerodynamic simulation, carbon-fiber manufacturing, embedded electronics, flight control, and computer vision.
+
+The primary mission concept involves recognizing geometric ground targets and performing corresponding cargo delivery operations.
+
+Unlike a purely conceptual project, the system progressed through physical manufacturing, hardware integration, prototype assembly, and flight testing.
+
+**Competition outcome:** Advanced to the practical competition stage but did not qualify as a finalist.
+
+### UAV CAD Visualization
+
+![SOLIDWORKS UAV Render](images/solidworks-render.jpg)
 
 ---
 
-## Competition Status
+## 2. Project Development Status
 
-| Milestone | Status |
+| Development Stage | Status |
 |---|---|
 | Technical proposal | Accepted |
 | Mechanical design | Completed |
-| Physical prototype | Manufactured |
-| System integration | Conducted |
+| CAD modeling | Completed |
+| Aerodynamic simulation | Conducted |
+| Carbon-fiber manufacturing | Conducted |
+| Hardware integration | Conducted |
+| Physical prototype | Built |
 | Flight testing | Conducted |
-| Practical competition stage | Participated |
-| Competition finalist | Not qualified |
+| TEKNOFEST practical stage | Reached |
+| Finalist qualification | Not achieved |
+
+**Important:** The physical prototype and flight testing are documented. Full end-to-end autonomous target recognition, payload release, and retrieval performance should not be inferred solely from the flight footage.
 
 ---
 
-## Project Objectives
+## 3. Project Objectives
 
-- Develop a functional cargo transportation UAV.
-- Integrate computer vision with UAV mission logic.
-- Recognize geometric ground targets.
-- Support selective payload delivery.
-- Evaluate mechanical and flight performance through physical testing.
+The engineering objectives included:
+
+- Develop a lightweight quadcopter capable of transporting mission-specific payloads.
+- Design and integrate a functional mechanical airframe.
+- Use computer vision to recognize geometric ground targets.
+- Connect target classification with mission decision-making.
+- Develop a selective cargo delivery concept.
 - Investigate payload retrieval functionality.
+- Evaluate aerodynamic and structural design considerations.
+- Manufacture and assemble the UAV prototype.
+- Perform initial flight testing and iterative troubleshooting.
 
 ---
 
-## System Architecture
+## 4. System Architecture
+
+The intended autonomous mission architecture is:
 
 ```mermaid
 flowchart TD
-    A[Downward-Facing Camera] --> B[Image Processing]
-    B --> C[Shape Classification]
-    C --> D[Mission Decision Logic]
-    D --> E[Flight Control System]
-    D --> F[Payload Mechanism]
-    E --> G[Mission Execution]
-    F --> G
+    A[Downward-Facing Camera] --> B[Image Acquisition]
+    B --> C[Computer Vision Processing]
+    C --> D[Geometric Target Classification]
+    D --> E[Mission Decision Logic]
+    E --> F[Flight Controller]
+    E --> G[Payload Release Mechanism]
+    F --> H[Navigation and Stabilization]
+    G --> I[Payload Delivery]
 ```
 
-The diagram represents the intended functional architecture of the UAV.
+This diagram illustrates the intended functional architecture. Not every autonomous operation is independently validated by the material currently published in this repository.
 
 ---
 
-## Mechanical Engineering
+## 5. Mechanical Design and CAD Engineering
 
-The mechanical development focused on the design and integration of a lightweight quadcopter platform capable of transporting mission-specific payloads.
+Mechanical engineering was a major component of the project.
 
-### Engineering Scope
+The development process involved:
 
-- Three-dimensional CAD modeling
-- Airframe design and assembly
-- Mechanical component integration
-- Payload compartment design
-- Landing gear development
-- Component mounting
+- Three-dimensional modeling in SOLIDWORKS
+- Quadcopter airframe design
+- Mechanical assembly development
+- Payload compartment integration
+- Landing gear design
+- Flight controller and electronics mounting
+- Motor and propeller integration
+- Mechanical clearance evaluation
 - Weight distribution assessment
-- Manufacturing and assembly
-- Prototype evaluation
+- Manufacturing and assembly preparation
 
-### Design Considerations
+### Engineering Considerations
 
-- Structural rigidity
-- Overall aircraft mass
-- Payload capacity
-- Mechanical vibration
-- Component accessibility
-- Center-of-gravity management
-- Manufacturing feasibility
+The design process considered several important UAV constraints:
 
----
+| Parameter | Engineering Importance |
+|---|---|
+| Total aircraft mass | Determines propulsion and energy requirements |
+| Structural rigidity | Influences mechanical integrity and vibration |
+| Center of gravity | Affects flight stability and control |
+| Payload capacity | Determines mission capability |
+| Component placement | Influences maintainability and assembly |
+| Landing gear | Protects components during ground operations |
+| Vibrations | Can affect onboard sensors and flight control |
 
-## Computer Vision
+### SOLIDWORKS Assembly
 
-The proposed computer vision subsystem uses a downward-facing camera to identify geometric targets on the ground.
+![UAV CAD Assembly](images/solidworks-render.jpg)
 
-The intended processing pipeline includes:
+### Mechanical Prototype
 
-- Image acquisition
-- Image preprocessing
-- Geometric shape detection
-- Target classification
-- Mission-specific decision logic
-
-Computer vision output is intended to support the selection of the corresponding payload operation.
+![Initial Mechanical Prototype](manufacturing/plastic-prototype.jpg)
 
 ---
 
-## Flight Control System
+## 6. CFD and Aerodynamic Simulation
 
-The UAV integrates a flight controller with propulsion, navigation, and onboard sensing components.
+Computational fluid dynamics (CFD) studies were conducted to visualize airflow behavior around the UAV geometry.
 
-The flight-control development scope includes:
+The simulation work included:
 
+- Airflow visualization
+- Velocity contour analysis
+- Flow trajectory inspection
+- Local flow-field evaluation
+- Investigation of aerodynamic interactions with the airframe
+
+### Flow Trajectories
+
+![CFD Flow Trajectories](simulations/cfd-flow-trajectories.jpg)
+
+### Velocity Contours
+
+![CFD Velocity Contours](simulations/cfd-velocity-contours.jpg)
+
+### Vertical Velocity Distribution
+
+![CFD Vertical Velocity](simulations/cfd-vertical-velocity.jpg)
+
+These simulation figures document numerical visualization studies. Quantitative aerodynamic conclusions require the corresponding simulation conditions, mesh information, boundary conditions, and validation data.
+
+---
+
+## 7. Carbon-Fiber Manufacturing
+
+A major engineering component involved manufacturing and preparing structural components for the physical UAV.
+
+The manufacturing activities included:
+
+- Carbon-fiber plate preparation
+- Structural component layout
+- CNC machining
+- Carbon-fiber component fabrication
+- Mechanical finishing
+- Component inspection
+- Mechanical assembly
+
+### Carbon-Fiber Plate Preparation
+
+![Carbon Fiber Manufacturing Fixture](manufacturing/carbon-fiber-fixture.jpeg)
+
+### CNC Machining
+
+![CNC Machining](manufacturing/cnc-machining.jpg)
+
+### Manufactured Carbon-Fiber Arm
+
+![Manufactured Carbon Fiber Arm](manufacturing/manufactured-carbon-fiber-arm.jpeg)
+
+### Manufacturing Demonstration
+
+**[Watch Carbon-Fiber Cutting Video](manufacturing/carbon-fiber-laser-cutting.mp4)**
+
+The video documents part of the manufacturing process used during the project's development.
+
+---
+
+## 8. Electrical and Hardware Integration
+
+The UAV hardware architecture combines propulsion, flight-control electronics, electrical power, communication, and mechanical components.
+
+### Main Hardware Subsystems
+
+| Subsystem | Function |
+|---|---|
+| Quadcopter frame | Main structural platform |
+| Brushless motors | Generate thrust |
+| Electronic speed controllers | Regulate motor operation |
+| Flight controller | Stabilization and flight control |
+| Battery | Main electrical power source |
+| GPS and telemetry | Navigation and communication |
+| Camera system | Ground target observation |
+| Payload mechanism | Cargo carrying and release concept |
+
+### Hardware Integration
+
+![Electronics Integration](manufacturing/electronics-integration.jpg)
+
+### Components and Assembly Preparation
+
+![Hardware Components](manufacturing/hardware-components.jpg)
+
+![Hardware Assembly](images/hardware-assembly.jpg)
+
+### Integrated System
+
+![System Integration](images/system-integration.jpg)
+
+---
+
+## 9. Computer Vision and Autonomous Mission Concept
+
+The proposed autonomous mission uses a downward-facing camera and computer vision to detect geometric ground targets.
+
+The intended workflow consists of:
+
+1. Acquiring camera images.
+2. Processing the image using computer vision.
+3. Detecting and classifying geometric shapes.
+4. Identifying the corresponding mission requirement.
+5. Selecting the appropriate cargo operation.
+6. Coordinating the mission with the UAV control system.
+
+### Development Technologies
+
+- Python
+- OpenCV
+- Geometric shape recognition
+- Image processing
+- Mission decision logic
+- UAV flight controller integration
+
+**Validation note:** This repository documents the development concept and associated engineering work. The available material should not be interpreted as proof of completed autonomous target recognition or fully autonomous payload retrieval.
+
+---
+
+## 10. Flight Control and System Integration
+
+Flight-control development involved configuring and integrating the quadcopter's propulsion, stabilization, and supporting electronic systems.
+
+Key engineering activities included:
+
+- Flight controller integration
+- Motor and ESC configuration
 - Sensor-based stabilization
-- PID-based flight control
-- Flight controller configuration
-- Navigation system integration
-- Flight testing
-- Flight performance evaluation
+- PID control considerations
+- Electrical system integration
+- Mechanical vibration troubleshooting
+- Flight test preparation
+- Iterative prototype evaluation
+
+The project provided practical experience in integrating mechanical and embedded systems into a physical UAV platform.
 
 ---
 
-## Payload System
+## 11. Testing and Validation
 
-The payload subsystem was designed around two payload compartments and selective delivery requirements.
+The project underwent physical testing during prototype development and competition preparation.
 
-The mission concept includes:
+### 11.1 Ground Testing
 
-- Target recognition
-- Payload selection
-- Payload release
-- Investigation of payload retrieval
+Initial ground-level activities included hardware inspections, mechanical checks, and system integration testing.
 
-The repository does not currently provide independent validation of every autonomous mission function.
+![Prototype Ground Testing](testing/prototype-ground-testing.jpg)
+
+### 11.2 Electronic Inspection
+
+Electronics and components were inspected during prototype development and troubleshooting.
+
+![Microscope Inspection](testing/microscope-inspection.jpg)
+
+### 11.3 Thermal Inspection
+
+Thermal inspection was included among the hardware evaluation activities.
+
+![Thermal Inspection](testing/thermal-inspection.jpg)
+
+### 11.4 Initial Indoor Flight Testing
+
+Initial flight tests were performed inside an indoor sports hall before progressing to outdoor testing.
+
+The indoor tests supported preliminary evaluation of:
+
+- Takeoff behavior
+- Initial controllability
+- Flight stabilization
+- Propulsion response
+- Landing behavior
+- Flight-test risk management
+
+**[Watch Indoor Flight Test](https://photos.app.goo.gl/QmeYtke3arJPdGE58)**
+
+### 11.5 Outdoor Flight Testing
+
+The team subsequently conducted outdoor flight testing at a football stadium in Karabük, Türkiye.
+
+The outdoor tests provided an opportunity to evaluate flight behavior in a less constrained environment.
+
+![Outdoor Flight Testing](testing/outdoor-flight-testing.heic)
+
+![Team Field Testing](testing/team-field-testing.jpg)
+
+**[Watch Outdoor Flight Test](https://photos.app.goo.gl/wxrkuqn2UxvgcMs56)**
+
+### 11.6 Project Video
+
+A longer project demonstration is available on YouTube.
+
+[![Watch UAV Project Demonstration](https://img.youtube.com/vi/bYmGhXo6PuE/hqdefault.jpg)](https://www.youtube.com/watch?v=bYmGhXo6PuE)
+
+**[Watch Full Project Video on YouTube](https://www.youtube.com/watch?v=bYmGhXo6PuE)**
 
 ---
 
-## Hardware Architecture
+## 12. Engineering Challenges
 
-| Component | Function |
+The development process involved several engineering challenges commonly encountered in UAV prototyping.
+
+### Mechanical Vibration
+
+Motor and propeller operation introduced vibration considerations relevant to structural rigidity and flight controller performance.
+
+### Weight Distribution
+
+Component placement required balancing propulsion, battery, avionics, structural members, and payload requirements.
+
+### Mechanical Integration
+
+The final airframe needed sufficient accessibility and suitable mounting arrangements for electrical and mechanical components.
+
+### Manufacturing Constraints
+
+Manufacturing and assembly introduced practical tolerances, alignment issues, and fabrication considerations beyond the CAD environment.
+
+### Testing and Iteration
+
+Physical testing highlighted the importance of repeated verification and troubleshooting throughout prototype development.
+
+---
+
+## 13. My Engineering Contributions
+
+**Role: Mechanical Design and UAV Development**
+
+My main responsibilities focused on mechanical engineering and physical prototype development.
+
+### Mechanical Design
+
+- Airframe CAD modeling and mechanical assembly
+- Mechanical integration of components
+- Payload mechanism development
+- Landing gear and structural mounting considerations
+- Weight distribution and mechanical troubleshooting
+
+### Simulation and Engineering Analysis
+
+- Aerodynamic simulation and flow visualization
+- Mechanical design assessment
+- Structural engineering considerations
+- Evaluation of practical integration challenges
+
+### Manufacturing and Testing
+
+- Manufacturing preparation and component fabrication
+- Carbon-fiber structural component work
+- Prototype assembly
+- Hardware integration support
+- Participation in flight testing
+- Engineering troubleshooting and iterative refinement
+
+The project was developed collaboratively by a university engineering team.
+
+---
+
+## 14. Tools and Technologies
+
+| Category | Tools and Technologies |
 |---|---|
-| Quadrotor airframe | Structural platform |
-| Flight controller | Flight stabilization and control |
-| Brushless motors | Propulsion |
-| ESCs | Motor control |
-| Battery | Electrical power |
-| Camera | Ground target observation |
-| GPS | Position estimation |
-| Telemetry | Ground communication |
-| Payload mechanism | Cargo transportation and delivery |
-
----
-
-## Manufacturing and Prototyping
-
-The project progressed beyond the initial design stage into physical prototype development.
-
-The manufacturing process involved mechanical assembly, component installation, electrical integration, and preparation for flight testing.
-
-Physical development provided practical experience in identifying integration challenges that cannot always be predicted during CAD modeling.
-
----
-
-## Testing and Engineering Challenges
-
-The prototype underwent physical testing during competition preparation.
-
-Key engineering challenges included:
-
-- Mechanical vibration
-- Structural rigidity
-- Weight management
-- Flight stability
-- Mechanical-electrical integration
-- Payload mechanism reliability
-
-Testing and iterative development provided practical experience in UAV troubleshooting and multidisciplinary system integration.
-
----
-
-## My Engineering Contribution
-
-My primary responsibility was the mechanical engineering development of the UAV.
-
-My contributions included:
-
-- Mechanical design and CAD modeling
-- Airframe and component integration
-- Payload system mechanical development
-- Manufacturing and assembly
-- Mechanical troubleshooting
-- Weight optimization
-- Participation in prototype testing
-
-The project was developed collaboratively as part of a university engineering team.
-
----
-
-## Tools and Technologies
-
-| Category | Technologies |
-|---|---|
-| Mechanical Design | SOLIDWORKS |
-| Computer Vision | OpenCV |
+| CAD | SOLIDWORKS |
+| Aerodynamic simulation | SOLIDWORKS Flow Simulation |
+| Mechanical engineering | Airframe design, structural integration |
 | Programming | Python |
-| Flight Control | Pixhawk ecosystem |
-| Ground Control | Mission Planner / QGroundControl |
-| Engineering | Mechanical and embedded system integration |
-| Version Control | Git and GitHub |
+| Computer vision | OpenCV |
+| Flight control | Pixhawk ecosystem |
+| Ground control | Mission Planner / QGroundControl |
+| Electronics | Embedded and electrical integration |
+| Manufacturing | Carbon-fiber fabrication, CNC machining |
+| Documentation | Git, GitHub |
 
 ---
 
-## Repository Structure
+## 15. Project Gallery
+
+### UAV Design
+
+![UAV SolidWorks Render](images/solidworks-render.jpg)
+
+### System Integration
+
+![Integrated Hardware](images/system-integration.jpg)
+
+### Manufacturing
+
+![Carbon Fiber Structural Component](manufacturing/manufactured-carbon-fiber-arm.jpeg)
+
+### Aerodynamic Simulation
+
+![CFD Results](simulations/cfd-flow-trajectories.jpg)
+
+### Prototype Testing
+
+![Drone Ground Test](testing/prototype-ground-testing.jpg)
+
+### Team Development
+
+![Engineering Team](images/team-development.jpg)
+
+---
+
+## 16. Repository Structure
 
 ```text
 ai-autonomous-cargo-quadcopter/
+│
 ├── cad/
-├── docs/
+│   └── .gitkeep
+│
 ├── images/
+│   ├── engineering-development.heic
+│   ├── hardware-assembly.jpg
+│   ├── solidworks-render.jpg
+│   ├── system-integration.jpg
+│   └── team-development.jpg
+│
 ├── manufacturing/
+│   ├── carbon-fiber-fixture.jpeg
+│   ├── carbon-fiber-laser-cutting.mp4
+│   ├── cnc-control-panel.heic
+│   ├── cnc-machine.heic
+│   ├── cnc-machining.jpg
+│   ├── electronics-integration.jpg
+│   ├── hardware-components.jpg
+│   ├── machining-tools.heic
+│   ├── manufactured-carbon-fiber-arm.jpeg
+│   ├── plastic-prototype.jpg
+│   └── using-sandpaper-machine
+│
 ├── media/
+│   └── flight-test-01.mp4
+│
 ├── simulations/
-├── .gitignore
-├── LICENSE
+│   ├── cfd-flow-trajectories.jpg
+│   ├── cfd-velocity-contours.jpg
+│   └── cfd-vertical-velocity.jpg
+│
+├── testing/
+│   ├── microscope-inspection.jpg
+│   ├── outdoor-flight-testing.heic
+│   ├── prototype-ground-testing.jpg
+│   ├── team-field-testing.jpg
+│   └── thermal-inspection.jpg
+│
 └── README.md
 ```
 
-Engineering files, manufacturing photographs, demonstration videos, and technical documentation are organized according to their respective development areas.
+**Repository notes:**
 
-Additional project documentation may be uploaded when available.
-
----
-
-## Demonstration
-
-Prototype development and demonstration materials are available in the repository's media and manufacturing directories.
+- The `cad/` folder currently contains a placeholder.
+- The `media/flight-test-01.mp4` file is currently a placeholder, not a playable flight video.
+- Actual flight demonstrations are linked externally above.
+- Some development photos use HEIC format, which may not preview consistently in GitHub browsers.
 
 ---
 
-## Engineering Skills Demonstrated
+## 17. Engineering Skills Demonstrated
 
-- UAV mechanical design
-- Three-dimensional CAD modeling
-- Multidisciplinary system integration
-- Physical prototyping
+This project demonstrates practical experience in:
+
+- UAV mechanical engineering
+- Three-dimensional CAD design
+- Quadcopter system integration
+- CFD simulation
+- Carbon-fiber manufacturing
+- CNC machining
+- Embedded hardware integration
 - Mechanical troubleshooting
-- Flight testing
-- Engineering documentation
-- Team-based product development
+- Prototype development
+- UAV flight testing
+- Technical documentation
+- Multidisciplinary engineering teamwork
 
 ---
 
-## Project Outcome
+## 18. Project Outcome
 
-The team advanced to the practical stage of TEKNOFEST 2026 and developed a physical UAV prototype.
+The team successfully progressed from the initial engineering proposal to physical UAV development and practical-stage participation in TEKNOFEST 2026.
 
-Although the project did not qualify for the final stage, it provided practical engineering experience across the complete development process, from mechanical design and manufacturing to system integration and flight testing.
+The project included mechanical design, simulation, manufacturing, electronics integration, and flight testing.
+
+Although the team did not qualify for the final competition stage, the project provided valuable experience in the practical engineering challenges involved in developing a UAV system.
+
+It also strengthened capabilities in mechanical design, rapid prototyping, systems engineering, and UAV testing.
 
 ---
 
-## Author
+## 19. Team and Acknowledgments
 
-**Yaser Raslan**
+Developed as part of **WD Drone**, a university engineering team participating in TEKNOFEST 2026.
 
-Mechatronics Engineering | UAV Design | Mechanical Engineering | Robotics
+The project involved collaborative work across mechanical engineering, electronics, flight control, computer vision, and system integration.
 
-[GitHub Profile](https://github.com/yasoking)
+---
 
-## License
+## 20. Author
 
-See [LICENSE](LICENSE).
+**Yaser Raslan**  
+Mechatronics Engineer
+
+**Specializations:** UAV Design, Mechanical Engineering, SOLIDWORKS, CFD, Robotics, Automation
+
+- [GitHub Profile](https://github.com/yasoking)
+- [LinkedIn](https://www.linkedin.com/in/yaso-raslan-b913b6255/)
+- [Project Repository](https://github.com/yasoking/ai-autonomous-cargo-quadcopter)
+
+---
+
+## 21. Project Resources
+
+| Resource | Link |
+|---|---|
+| Project repository | [GitHub](https://github.com/yasoking/ai-autonomous-cargo-quadcopter) |
+| Indoor flight testing | [Google Photos](https://photos.app.goo.gl/QmeYtke3arJPdGE58) |
+| Outdoor flight testing | [Google Photos](https://photos.app.goo.gl/wxrkuqn2UxvgcMs56) |
+| Project video | [YouTube](https://www.youtube.com/watch?v=bYmGhXo6PuE) |
+| Manufacturing footage | [Carbon-Fiber Cutting](manufacturing/carbon-fiber-laser-cutting.mp4) |
+
+---
+
+*This repository documents an engineering prototype and its development process. Described autonomous mission capabilities should be distinguished from features independently demonstrated through testing.*
